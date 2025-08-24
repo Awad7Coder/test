@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Content Loading from JSON</title>
+    <style>
+        /* Basic styling */
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Card styling */
+        .card-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .card {
+            width: 150px;
+            padding: 20px;
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .card:hover {
+            background-color: #ddd;
+        }
+
+        /* Content section styling */
+        #content-section {
+            margin-top: 30px;
+            padding: 20px;
+            width: 80%;
+            border: 1px solid #ccc;
+            background-color: #fafafa;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Dynamic Content Loading from JSON</h1>
+
+    <!-- Card Container -->
+    <div class="card-container">
+        <div class="card" onclick="loadContent('card1')">Card 1</div>
+        <div class="card" onclick="loadContent('card2')">Card 2</div>
+        <div class="card" onclick="loadContent('card3')">Card 3</div>
+    </div>
+
+    <!-- Content Section -->
+    <div id="content-section">
+        <p>Click on a card to see its content here.</p>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // JSON data containing content for each card
+        const cardData = {
+            "card1": {
+                "title": "Card 1 Content",
+                "description": "This is the description for Card 1, loaded from JSON.",
+                "details": [
+                    "Detail 1",
+                    "Detail 2",
+                    "Detail 3"
+                ],
+                "image": "F:\Project\imges\destenation\baron-palace2_lg.jpg"
+            },
+            "card2": {
+                "title": "Card 2 Content",
+                "description": "This is the description for Card 2, loaded from JSON.",
+                "details": [
+                    "Detail A",
+                    "Detail B",
+                    "Detail C"
+                ],
+                "image": "F:\Project\imges\destenation\Dahshur pyramids.jpg"
+            },
+            "card3": {
+                "title": "Card 3 Content",
+                "description": "This is the description for Card 3, loaded from JSON.",
+                "details": [
+                    "Aspect X",
+                    "Aspect Y",
+                    "Aspect Z"
+                ],
+                "image": "F:\Project\imges\destenation\grand-egyptian -musuem.jpg"
+            }
+        };
+
+        // Function to load content based on card selection
+        function loadContent(card) {
+            // Get content from JSON data
+            const content = cardData[card];
+            if (content) {
+                // Generate HTML using the JSON data
+                document.getElementById('content-section').innerHTML = `
+                    <h2>${content.title}</h2>
+                    <p>${content.description}</p>
+                    <ul>
+                        ${content.details.map(detail => `<li>${detail}</li>`).join('')}
+                    </ul>
+                    <img src="${content.image}" alt="${content.title}">
+                `;
+            }
+        }
+    </script>
+
+</body>
+</html>
